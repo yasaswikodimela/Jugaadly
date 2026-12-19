@@ -40,14 +40,16 @@ public class WebSocketConfig
     }
 
 
-    @Override
-    public void registerStompEndpoints(
-            StompEndpointRegistry registry) {
+   @Override
+public void registerStompEndpoints(
+        StompEndpointRegistry registry) {
 
-        registry.addEndpoint("/ws")
-                .setAllowedOrigins(
-                        allowedOrigins.toArray(new String[0]));
-    }
+    List<String> origins = new java.util.ArrayList<>(allowedOrigins);
+    origins.add("https://jugaadly.vercel.app");
+
+    registry.addEndpoint("/ws")
+            .setAllowedOrigins(origins.toArray(new String[0]));
+}
 
 
     @Override
