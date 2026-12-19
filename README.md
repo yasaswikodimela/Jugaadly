@@ -1,236 +1,218 @@
-# Jugaadly – Don't Waste It. Jugaad It.
+<div align="center"><!-- Add the official logo at docs/assets/logo.png, then uncomment the line below. -->
+<!-- <img src="docs/assets/logo.png" alt="Jugaadly logo" width="130" /> -->JUGAADLY
+Don't Waste It. Jugaad It.
+A B2B Reusable Surplus Material Marketplace
 
-**A B2B Reusable Surplus Material Marketplace**
+Connecting surplus materials with new opportunities through a circular economy.
 
-Jugaadly is a digital marketplace that connects businesses and organizations that have reusable surplus materials with others who can put those materials to productive use.
 
-Small manufacturers, repair businesses, event organizers, and community organizations often have unused materials, offcuts, packaging, fixtures, and equipment. Instead of allowing these resources to go to waste, Jugaadly provides a platform to list, discover, request, and reuse them.
 
-Our goal is to encourage resource sharing, reduce industrial waste, promote sustainable practices, and support a circular economy.
 
----
 
-## 1. Problem Statement
+Team Lyra · Tech for Change Hackathon 2026 · Problem Statement 04
 
-Many businesses generate reusable surplus materials that remain unused or are discarded due to the lack of an accessible platform to connect them with potential users.
+Overview · Features · Screenshots · Architecture · Setup · Contributors
+<!-- Add the actual deployed application URL here when deployment is verified. -->
+<!-- [Live Demo](https://YOUR-DEPLOYED-APPLICATION-URL) --></div>Overview
+Jugaadly is a web-based marketplace that connects businesses and organizations with reusable surplus materials to potential buyers and reuse partners.
 
-At the same time, other businesses spend money purchasing materials that could have been obtained from nearby organizations.
+Manufacturers, repair businesses, event organizers, and community organizations often generate reusable offcuts, packaging, fixtures, and equipment. Jugaadly provides a centralized platform to discover, list, request, negotiate, and exchange these materials instead of discarding them.
 
-Jugaadly addresses this gap by providing a centralized B2B platform for discovering and exchanging reusable resources.
+The platform is built around structured exchanges, accountable handovers, and resource sharing.
+Problem Statement
+Problem Statement 04 — ReLoop Market: Reusable Materials Marketplace
 
-## 2. Objectives
+Reusable surplus materials often remain unused because businesses lack a structured and accessible platform for finding suitable reuse partners. Meanwhile, other organizations purchase materials that may already be available locally.
 
-- Connect organizations that have surplus materials with businesses that need them.
-- Reduce industrial and commercial material waste.
-- Encourage resource reuse and sustainable business practices.
-- Provide category-based material discovery and filtering.
-- Enable communication between buyers and suppliers.
-- Build a trusted marketplace through verified exchanges and reviews.
+Jugaadly addresses this gap by connecting suppliers and buyers through one marketplace and coordinating material exchanges from discovery to handover.
+Objectives
+- Reduce unnecessary disposal of reusable materials.
+- Connect suppliers with businesses seeking affordable reusable resources.
+- Improve material discoverability through structured listings and filters.
+- Enable transparent communication, negotiation, and exchange tracking.
+- Support trust through handover confirmation, reviews, and issue reporting.
+- Encourage responsible resource consumption and a circular economy.
+Key Features
+Module	Functionality
+Authentication	User registration, login, JWT-based authentication, and protected access.
+Business Profiles	Manage personal and organization details, with supporting business documents where applicable.
+Marketplace	Browse available materials, search listings, filter by category, and inspect material details.
+Listing Management	Create and manage material listings with images, descriptions, quantities, condition, price and pickup availability where applicable.
+Requests & Negotiation	Submit material requests, review incoming and outgoing requests, and exchange offers or counter-offers.
+Transactional Chat	Request-linked conversation history and WebSocket/STOMP-based real-time communication.
+Exchange Management	Reserve agreed material quantities, schedule collection and track exchange status.
+Handover	Separate supplier and buyer confirmation, with supporting evidence, to make transaction completion accountable.
+Notifications	View updates related to exchange requests, handovers and marketplace activity.
+Reviews & Moderation	Designed to support post-exchange reviews, listing flags, dispute reporting and administrative review.
+The full end-to-end behavior of each module should be validated against the current deployment. Review display, moderation, report analytics, and external-service availability may depend on the latest integration status.
 
-## 3. Key Features
-
-### User Management
-- User registration and login.
-- Organization and business profiles.
-- Role-based access for marketplace participants.
-- Profile management.
-
-### Material Marketplace
-- Create and manage material listings.
-- Upload material images.
-- Add descriptions, quantities, prices, and locations.
-- Browse available materials.
-- Search and filter listings by category and other attributes.
-
-### Industry Categories
-The platform is designed to support multiple industries, including:
-
-- Manufacturing and Industrial Materials
-- Construction and Building Materials
-- Automotive and Repair
-- Packaging and Logistics
-- Electrical and Electronics
-- Furniture and Woodworking
-- Textiles and Garments
-- Events and Exhibition Materials
-- Agriculture and Food Processing
-- Office and Commercial Equipment
-
-### Request Management
-- Send requests for available materials.
-- Manage incoming and outgoing requests.
-- Track request status.
-- Support communication between participating organizations.
-
-### Messaging
-- Exchange messages between users.
-- Store conversation history.
-- Associate conversations with material requests.
-
-### Reviews and Feedback
-- Submit reviews after completed and verified exchanges.
-- Maintain ratings and feedback.
-- Support multiple review images through image metadata storage.
-
-### Dashboard
-- View personal listings.
-- Track material requests.
-- Manage marketplace activities.
-- Access profile and account information.
-
-## 4. Technology Stack
-
-| Layer | Technologies |
-|---|---|
-| Frontend | HTML, CSS, JavaScript / project frontend framework |
-| Backend | Java 21, Spring Boot 3.x |
-| Database | MySQL |
-| ORM | Spring Data JPA, Hibernate |
-| Security | Spring Security, JWT |
-| Validation | Jakarta Bean Validation |
-| Real-time Communication | WebSocket, STOMP |
-| Database Design | MySQL Workbench |
-| Development Tools | Visual Studio Code, IntelliJ IDEA, Git, GitHub |
-
-## 5. Database Design
-
-Jugaadly uses a normalized relational MySQL database to maintain structured and consistent information.
-
-The database is designed to support:
-
-- User and organization information.
-- Industry and material categories.
-- Material listings and listing images.
-- Material requests and request tracking.
-- Conversations and chat messages.
-- Reviews and review images.
-- User interactions and marketplace activities.
-
-The database design separates related entities into appropriate tables and uses primary keys, foreign keys, and constraints to maintain data integrity.
-
-## 6. Project Architecture
-
-The application follows a modular architecture:
-
-**Frontend**
-- User interface and navigation.
-- Marketplace listings and search.
-- Forms and user interactions.
-- Display of database-backed information through backend APIs.
-
-**Backend**
-- REST API development.
-- Business logic and request processing.
-- Authentication and authorization.
-- Database operations.
-- Messaging and communication.
-
-**Database**
-- Persistent storage of users, organizations, listings, requests, messages, and reviews.
-
-## 7. Project Structure
-
-```text
+One ordinary user account can act as a supplier in one exchange and a buyer in another. Administrator privileges are separate from those marketplace roles.
+Supported material categories
+Examples include manufacturing and industrial materials, construction and building materials, automotive and repair, packaging and logistics, electrical and electronics, furniture and woodworking, textiles and garments, events and exhibition materials, agriculture and food processing, and office and commercial equipment.
+Application Screenshots
+<!--
+Replace the screenshot files with actual screenshots captured from the working application.
+Keep the filenames below unchanged or update the relative paths to match your files.
+Do not expose private account information, API keys, tokens or confidential documents.
+-->Home Page	Authentication
+"<img src=""docs/screenshots/homepage.png"" alt=""Jugaadly home page"" width=""100%"">"	"<img src=""docs/screenshots/login.png"" alt=""Login or registration screen"" width=""100%"">"
+Brand introduction and category navigation	Secure user access
+Marketplace	Material Details
+"<img src=""docs/screenshots/marketplace.png"" alt=""Marketplace and material discovery"" width=""100%"">"	"<img src=""docs/screenshots/material-details.png"" alt=""Material details page"" width=""100%"">"
+Search, categories and available listings	Quantity, condition and pickup details
+Create Listing	Negotiation and Chat
+"<img src=""docs/screenshots/create-listing.png"" alt=""Material listing creation form"" width=""100%"">"	"<img src=""docs/screenshots/negotiation.png"" alt=""Request negotiation and chat"" width=""100%"">"
+Publish reusable surplus materials	Request-linked communication and offers
+Exchange Management	User Profile
+"<img src=""docs/screenshots/exchanges.png"" alt=""Exchange tracking and handover"" width=""100%"">"	"<img src=""docs/screenshots/profile.png"" alt=""User profile and activity dashboard"" width=""100%"">"
+Collection and handover tracking	Personal listings, requests and activity
+Material Exchange Workflow
+```mermaid
+flowchart TD
+    A["Supplier posts material"] --> B["Buyer discovers listing"]
+    B --> C["Buyer submits quantity request"]
+    C --> D["Request and offer negotiation"]
+    D --> E{"Offer accepted?"}
+    E -- "Revise terms" --> D
+    E -- "Reject / cancel" --> X["Request closed"]
+    E -- Yes --> F["Reserve agreed quantity"]
+    F --> G["Schedule collection"]
+    G --> H["Supplier and buyer confirm handover"]
+    H --> I{"Confirmations match?"}
+    I -- Yes --> J["Verified exchange completed"]
+    I -- No --> K["Dispute / verification review"]
+    J --> L["Review and reuse records"]
+```
+The agreed quantity is reserved when an offer is accepted. An exchange is not considered completed solely because a collection has been scheduled.
+System Architecture
+```mermaid
+flowchart LR
+    U["Buyer / Supplier / Admin"] --> R["React + Vite frontend"]
+    R -->|"REST API + JWT"| S["Spring Boot backend"]
+    R -. "STOMP / WebSocket" .-> S
+    S --> J["Spring Data JPA / Hibernate"]
+    J --> M[("MySQL")]
+    S --> C["Cloudinary media storage"]
+    S -. "Optional integrations" .-> E["Email / Maps"]
+```
+Layer	Responsibility
+Frontend	Responsive UI, marketplace navigation, forms, dashboards and API interaction
+API & Security	REST endpoints, JWT authentication, access control and request validation
+Service Layer	Marketplace rules, negotiation, inventory reservation and exchange lifecycle
+Persistence Layer	JPA repositories and transactional access to MySQL
+Integration Layer	Media storage, real-time communication, and configured external services
+Technology Stack
+Layer	Technologies
+Frontend	React, Vite, JavaScript, HTML, Tailwind CSS, React Router
+API Communication	Axios, REST APIs
+Backend	Java, Spring Boot, Spring Web
+Database	MySQL
+ORM	Spring Data JPA, Hibernate
+Authentication	Spring Security, JWT, BCrypt
+Validation	Jakarta Bean Validation
+Real-time Communication	WebSocket, STOMP
+Media Management	Cloudinary
+External Integrations	Email and Google Maps services, when configured
+Development Tools	Git, GitHub, VS Code, Postman, MySQL Workbench
+Use the Java and Spring Boot versions defined in backend/pom.xml, rather than assuming a version from an older project description.
+Database Design
+The relational database separates marketplace entities to maintain structured information and referential integrity.
+Core Entity	Purpose
+users, business_profiles	Account and organization details
+categories, subcategories	Material classification
+material_listings, listing_images	Listings and media references
+exchange_requests, offer_history	Material requests and negotiation history
+exchanges, handover_confirmations	Accepted agreements and handover records
+inventory_movements	Quantity reservation, release and completion records
+chat_messages, notifications	Request-linked communication and activity alerts
+Additional database scripts may cover reviews, flags and related marketplace functions. Refer to the current SQL scripts for the authoritative schema.
+<!-- Export the actual database ER diagram to docs/assets/erd.png and uncomment:
+![Jugaadly database ER diagram](docs/assets/erd.png)
+-->Project Structure
 Jugaadly/
-│
 ├── frontend/
 │   ├── public/
 │   ├── src/
 │   └── package.json
-│
 ├── backend/
-│   ├── src/
-│   │   └── main/
-│   │       ├── java/
-│   │       └── resources/
-│   └── pom.xml
-│
+│   ├── src/main/java/
+│   ├── src/main/resources/
+│   ├── pom.xml
+│   └── mvnw.cmd
 ├── database/
 │   └── SQL scripts
-│
+├── docs/
+│   ├── assets/
+│   └── screenshots/
 ├── README.md
 └── .gitignore
-```
-
-## 8. Getting Started
-
-### Prerequisites
-
+Getting Started
+Prerequisites
 - Git
-- MySQL Server
-- MySQL Workbench
-- Java 21
-- Maven
-- Node.js and npm (if using a Node-based frontend)
-
-### Clone the Repository
-
-```bash
-git clone https://github.com/tulasikommuri-13/Jugaadly.git
-```
-
-```bash
+- Java Development Kit compatible with backend/pom.xml
+- MySQL Server and optional MySQL Workbench
+- Node.js and npm compatible with frontend/package.json
+- Maven or the included Maven wrapper
+1. Clone the repository
+git clone https://github.com/yasaswikodimela/Jugaadly.git
 cd Jugaadly
-```
-
-### Database Setup
-
-1. Open MySQL Workbench.
-2. Connect to your MySQL server.
-3. Execute the SQL scripts available in the `database/` directory in the appropriate order.
-4. Verify that the `jugaadly` database and its tables have been created.
-
-### Frontend Setup
-
-Navigate to the frontend directory:
-
-```bash
-cd frontend
-```
-
-Install dependencies:
-
-```bash
-npm install
-```
-
-Start the development server using the command configured in the frontend's `package.json`.
-
-### Backend Setup
-
-Navigate to the backend directory:
-
-```bash
+2. Initialize the database
+1. Open MySQL Workbench or another MySQL client and connect to your local server.
+2. Execute the base schema SQL in the database/ directory.
+3. Apply the required additional SQL scripts or migrations in dependency order.
+4. Verify that the jugaadly database and its required tables exist.
+3. Run the backend
+Open a terminal in the repository root. For Windows PowerShell:
 cd backend
-```
 
-Configure your MySQL database connection in `application.properties`.
+$env:DB_URL="jdbc:mysql://localhost:3306/jugaadly"
+$env:DB_USERNAME="root"
+$env:DB_PASSWORD="<your-local-database-password>"
+$env:JWT_SECRET="<your-secure-generated-jwt-secret>"
 
-Build and run the Spring Boot application:
+.\mvnw.cmd spring-boot:run
+For macOS or Linux, set the same environment variables using your shell and run ./mvnw spring-boot:run.
 
-```bash
-mvn spring-boot:run
-```
+The default local backend URL is http://localhost:8080, unless configuration overrides it.
 
-*Note: Frontend and backend integration, API availability, and individual setup commands depend on the current implementation.*
+Configure Cloudinary and any required email/maps credentials according to the current application.properties and environment configuration. Never place real credentials in this README, commit them to Git or expose them in screenshots.
+4. Run the frontend
+Open another terminal from the repository root.
+cd frontend
+npm install
+Create a local .env.local file in the frontend directory using the project's environment example:
+VITE_API_BASE_URL=http://localhost:8080
+VITE_WS_URL=ws://localhost:8080/ws
+Then start the development server:
+npm run dev
+Open the local URL printed by Vite and ensure the frontend origin matches the backend's CORS configuration.
+5. Verify the application
+- Register and sign in with a test account.
+- Confirm that the marketplace retrieves records from the backend.
+- Create a test material listing and check image upload.
+- Use a separate buyer session to submit a request and negotiate terms.
+- Accept the request, schedule collection and test both handover confirmations.
+- Verify the associated database records and inventory updates.
+Run the available tests and check server logs before presenting or deploying the application.
+Sustainability & SDG Alignment
+Jugaadly supports the principles of:
+Sustainable Development Goal	Project contribution
+SDG 12 – Responsible Consumption and Production	Encouraging material reuse and reducing unnecessary disposal
+SDG 9 – Industry, Innovation and Infrastructure	Improving resource sharing and coordination among businesses
+Verified exchanged quantities can be recorded by material category, quantity unit and reporting period. Listed or reserved quantities should not be represented as completed reuse, and environmental savings should only be claimed when supported by evidence.
+Future Enhancements
+- Intelligent material recommendations and AI-assisted categorization.
+- Improved location-based discovery and matching.
+- Advanced circularity analytics and reporting.
+- Expanded trust, review and dispute-resolution tools.
+- Logistics coordination and mobile-first access.
+Contributors
+Team Lyra — Tech for Change Hackathon 2026
 
-## 9. Future Enhancements
+Jugaadly is a collaborative full-stack project covering product design, frontend development, backend services, database modelling, API integrations and testing.
 
-- Location-based material discovery.
-- Smart material recommendations.
-- Advanced search and filtering.
-- Real-time notifications.
-- Analytics dashboard for material reuse.
-- Improved verification and trust mechanisms.
-- AI-assisted material categorization.
+See the GitHub contributors for the repository's recorded contributions.
+<!-- Add the four confirmed team-member names and GitHub profile links here. --><div align="center">Don't Waste It. Jugaad It.
 
-## 10. Project Vision
-
-Jugaadly aims to transform unused business resources into valuable opportunities by connecting organizations through a collaborative reuse ecosystem.
-
-**Don't Waste It. Jugaad It.**
-
----
-
-**Repository:** [Jugaadly – GitHub](https://github.com/tulasikommuri-13/Jugaadly)
-
+Building a more resource-efficient future, one material exchange at a time.
+</div>
