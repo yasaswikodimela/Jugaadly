@@ -1,3 +1,4 @@
+
 package com.jugaadly.market.repository;
 
 import java.util.List;
@@ -6,15 +7,15 @@ import java.util.Optional;
 import org.springframework.data.jpa.repository.*;
 import org.springframework.data.repository.query.Param;
 
-import jakarta.persistence.LockModeType;
-
 import com.jugaadly.market.entity.ExchangeRequest;
 
 public interface ExchangeRequestRepository
         extends JpaRepository<ExchangeRequest, Long> {
 
-    @Lock(LockModeType.PESSIMISTIC_WRITE)
-    @Query("select r from ExchangeRequest r where r.id = :id")
+    @Query(
+        value = "SELECT * FROM exchange_requests WHERE id = :id FOR UPDATE",
+        nativeQuery = true
+    )
     Optional<ExchangeRequest> findByIdForUpdate(
             @Param("id") Long id);
 
